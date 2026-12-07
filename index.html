@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<title>CINEMAI - AI Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b14;color:#f5f5ff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:22px 18px;border-bottom:1px solid #25283a;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#8b6cff}
+.tag{font-size:11px;color:#aaa9c4;margin-top:5px}
+.status{font-size:11px;color:#7fe3b0;border:1px solid #285943;padding:7px 10px;border-radius:20px}
+main{max-width:760px;margin:auto;padding:28px 17px}
+.hero{text-align:center;padding:20px 0 25px}
+.hero h1{font-size:32px;margin:0 0 12px}
+.hero h1 span{color:#9b7aff}
+.hero p{color:#a5a6bd;font-size:14px;line-height:1.6}
+.panel{
+ background:#121525;border:1px solid #292d45;
+ border-radius:17px;padding:19px;margin-bottom:17px;
+}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:10px}
+textarea,select{
+ width:100%;background:#090d1b;color:white;
+ border:1px solid #343952;border-radius:10px;
+ padding:13px;font-size:14px;outline:none;
+}
+textarea{height:125px;resize:vertical;line-height:1.5}
+textarea:focus,select:focus{border-color:#9878ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}
+select{height:45px}
+button{
+ border:0;border-radius:11px;padding:15px;
+ font-size:14px;font-weight:bold;cursor:pointer;
+}
+.generate{
+ width:100%;margin-top:20px;color:white;
+ background:linear-gradient(100deg,#704cff,#a15cff);
+}
+.generate:active{transform:scale(.99)}
+.preview{display:none}
+.preview pre{
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ color:#c9c4e8;font-size:13px;line-height:1.6;
+}
+.copy{background:#292d45;color:white;width:100%;margin-top:10px}
+.note{font-size:12px;color:#a6a7bd;line-height:1.6}
+footer{text-align:center;color:#666b85;font-size:11px;padding:25px}
+@media(max-width:420px){
+ .hero h1{font-size:27px}
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">CINEM<span>AI</span></div>
+  <div class="tag">YOUR PERSONAL AI VIDEO STUDIO</div>
+ </div>
+ <div class="status">● STUDIO ONLINE</div>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>Twórz filmy z <span>wyobraźni.</span></h1>
+  <p>Opisz swoją wizję. Przygotuj scenariusz i stwórz
+  materiały do własnego filmu z pomocą sztucznej inteligencji.</p>
+ </section>
+
+ <section class="panel">
+  <label for="prompt">🎬 OPIS TWOJEGO FILMU</label>
+  <textarea id="prompt" placeholder="Przykład: Samotny astronauta spaceruje po Marsie. Kamera powoli zbliża się do jego twarzy, w tle widać zachód słońca..."></textarea>
+
+  <div class="grid">
+   <div>
+    <label for="style">STYL FILMU</label>
+    <select id="style">
+     <option>Cinematic</option>
+     <option>Realistyczny</option>
+     <option>Science fiction</option>
+     <option>Fantasy</option>
+     <option>Animacja 3D</option>
+     <option>Anime</option>
+     <option>Dokumentalny</option>
+    </select>
+   </div>
+   <div>
+    <label for="duration">DŁUGOŚĆ</label>
+    <select id="duration">
+     <option>5 sekund</option>
+     <option>10 sekund</option>
+     <option>15 sekund</option>
+     <option>30 sekund</option>
+    </select>
+   </div>
+   <div>
+    <label for="format">FORMAT OBRAZU</label>
+    <select id="format">
+     <option>16:9 - YouTube</option>
+     <option>9:16 - TikTok / Shorts</option>
+     <option>1:1 - Kwadrat</option>
+    </select>
+   </div>
+   <div>
+    <label for="quality">JAKOŚĆ DOCZELOWA</label>
+    <select id="quality">
+     <option>1080p</option>
+     <option>720p</option>
+     <option>4K</option>
+    </select>
+   </div>
+  </div>
+
+  <button class="generate" onclick="generate()">
+   ✨ PRZYGOTUJ MÓJ FILM
+  </button>
+  <p class="note">To pierwsza wersja studia. Silnik generowania wideo AI zostanie podłączony w kolejnym etapie.</p>
+ </section>
+
+ <section class="panel preview" id="preview">
+  <label>📋 TWOJE POLECENIE DLA AI</label>
+  <pre id="result"></pre>
+  <button class="copy" onclick="copyPrompt()">KOPIUJ POLECENIE</button>
+ </section>
+</main>
+
+<footer>
+ CINEMAI © 2026 · CREATED WITH IMAGINATION
+</footer>
+
+<script>
+function generate(){
+ const prompt=document.getElementById("prompt").value.trim();
+ if(!prompt){
+  alert("Najpierw opisz swój film!");
+  return;
+ }
+ const result=
+ "OPIS: "+prompt+
+ "\nSTYL: "+document.getElementById("style").value+
+ "\nDŁUGOŚĆ: "+document.getElementById("duration").value+
+ "\nFORMAT: "+document.getElementById("format").value+
+ "\nJAKOŚĆ: "+document.getElementById("quality").value;
+ document.getElementById("result").textContent=result;
+ document.getElementById("preview").style.display="block";
+}
+function copyPrompt(){
+ const text=document.getElementById("result").textContent;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(text).then(
+   ()=>alert("Polecenie skopiowane!")
+  ).catch(()=>alert("Zaznacz i skopiuj tekst ręcznie."));
+ }else{
+  alert("Zaznacz i skopiuj tekst ręcznie.");
+ }
+}
+</script>
+</body>
+</html>
